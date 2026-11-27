@@ -3,7 +3,7 @@
   become: yes
   tasks:
   - name: Install NodejS
-    command: dnf install module disable nodejs -y
+    command: dnf module disable nodejs -y
 
   - name: Install nodejs 24
     command: dnf install module nodejs:24 -y
