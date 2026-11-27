@@ -1,0 +1,43 @@
+- name: configure catalogue
+  hosts: local
+  become: yes
+  tasks:
+  - name: Install NodejS
+    command: dnf install module disable nodejs -y
+
+  - name: Install nodejs 24
+    command: dnf install module nodejs:24 -y
+
+  - name: Install NodejS
+    dnf:
+      name: nodejs
+      state: present
+
+  - name: create user
+    user:
+      name: roboshop
+      create_home: false
+      home: /app
+      system: true
+      shell: /sbin/nologin
+      comment: "roboshop system user"
+
+  - name: remove existing app directory
+    file:
+      path: /app
+      state: absent
+
+  - name: remove catalogue.zip
+    file:
+      path: /tmp/catalogue.zip
+      state: absent
+
+  - name: create app directory
+    file:
+      path: /app
+      state: directory
+
+  - name: download catalogue application
+    get_url:
+      url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+      dest: /tmp/catalogue.zip
